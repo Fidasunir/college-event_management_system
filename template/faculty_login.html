@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %} Login {% endblock %}
+
+
+{% block content %}
+    <style>
+        .form-container {
+            width: 300px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #d7a0ec;
+        }
+
+        .form-container h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="password"] {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-container input[type="submit"] {
+            padding: 10px;
+            background-color: #2d3497;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-container input[type="submit"]:hover {
+            background-color: #2d3497;
+        }
+    </style>
+
+    <div class="form-container">
+        <h1>Sign in</h1>
+        <form action="" method="POST">
+            {% csrf_token %}
+            <input type="text" placeholder="Username" name="username" required><br><br>
+            <input type="password" placeholder="Password" name="password" required><br><br>
+            <input type="submit" name="login" value="Login">
+        </form>
+    </div>
+{% endblock %}

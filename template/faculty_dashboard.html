@@ -1,0 +1,231 @@
+User
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        header {
+            background-color: #c834db;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+        }
+
+        header nav {
+            display: inline-block;
+        }
+
+        header nav a {
+            text-decoration: none;
+            color: #ffffff;
+            margin: 0 10px;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #c834db;
+            color: #ffffff;
+            padding: 20px;
+            position: fixed;
+            top: 40px;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .content {
+            padding: 20px;
+            max-width: 800px;
+            margin-left: 240px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+
+        .card {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .card:hover {
+            background-color: #eaeaea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border: 2px solid #000;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #c834db;
+            color: #ffffff;
+            border-top: 2px solid #c834db;
+        }
+
+        th:first-child,
+        td:first-child {
+            border-left: 1px solid #ddd;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        tr:hover {
+            background-color: #f2f2f2;
+        }
+
+        table button {
+            background-color: #c834db;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        table button:hover {
+            background-color: #c834db;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #c834db;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'Logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <div class="sidebar">
+        <h2>Welcome {{ request.user.username }}</h2>
+        <div class="card">
+            <a href="{% url 'add_event' %}" style="text-decoration: none; color: #333;">
+                <h2>Add Events</h2>
+            </a>
+        </div>
+        <div class="card">
+            <a href="{% url 'user_list' %}" style="text-decoration: none; color: #333;">
+                <h2>Registered Users</h2>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="{% url 'event_participants' %}" style="text-decoration: none; color: #333;">
+                <h2>Event Participants</h2>
+            </a>
+        </div>
+
+        
+
+        <div class="card">
+            <a href="{% url 'result_entry' %}" style="text-decoration: none; color: #333;">
+                <h2>Result Entry</h2>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="{% url 'event_results' %}" style="text-decoration: none; color: #333;">
+                <h2>Event Results</h2>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="content">
+        <h1 class="title">Event List</h1>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Registration Closes At</th>
+                        <th>Starts At</th>
+                        <th>Ends At</th>
+                        <th>Status</th>
+                        <th>Edit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Loop through events and display data -->
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event.title }}</td>
+                        <td>{{ event.description }}</td>
+                        <td>{{ event.registration_closes_at }}</td>
+                        <td>{{ event.starts_at }}</td>
+                        <td>{{ event.ends_at }}</td>
+                        <td>{{ event.status }}</td>
+                        <td>
+                            {% if event.ends_at < now %}
+                                <button disabled>Edit</button>
+                            {% else %}
+                                <a href="{% url 'edit_event' event.id %}"><button>Edit</button></a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+
+   
+
+   
+</body>
+</html>

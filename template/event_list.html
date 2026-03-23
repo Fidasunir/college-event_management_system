@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event List</title>
+    <style>
+        .card {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .card:hover {
+            background-color: #eaeaea;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1 class="title">Event List</h1>
+        <div class="card-container">
+            <!-- Loop through events and display data -->
+            {% for event in events %}
+            <div class="card">
+                <h2>{{ event.title }}</h2>
+                <p><strong>Description:</strong> {{ event.description }}</p>
+                <p><strong>Registration Closes At:</strong> {{ event.registration_closes_at }}</p>
+                <p><strong>Starts At:</strong> {{ event.starts_at }}</p>
+                <p><strong>Ends At:</strong> {{ event.ends_at }}</p>
+                <p><strong>Status:</strong> {{ event.status }}</p>
+                <p>
+                    {% if event.ends_at < now %}
+                        <button disabled>Edit</button>
+                    {% else %}
+                        <a href="{% url 'edit_event' event.id %}"><button>Edit</button></a>
+                    {% endif %}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Add a link to redirect to add event page -->
+    <a href="{% url 'add_event' %}">Add Event</a>
+
+</body>
+</html>

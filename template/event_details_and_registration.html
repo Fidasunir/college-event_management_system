@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details and Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #c834db;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container img {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .registration-form {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .registration-form h3 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .registration-form p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .registration-form button {
+            background-color: #c834db;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .registration-form button:hover {
+            background-color: #a7009f;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Your header content here -->
+    </header>
+
+    <div class="container">
+        <h2>{{ event.title }}</h2>
+        <p><strong>Description:</strong> {{ event.description }}</p>
+        <p><strong>Registration Closes At:</strong> {{ event.registration_closes_at }}</p>
+        <p><strong>Starts At:</strong> {{ event.starts_at }}</p>
+        <p><strong>Ends At:</strong> {{ event.ends_at }}</p>
+        <p><strong>Image:</strong></p>
+        <img src="{{ event.img.url }}" alt="{{ event.title }}">
+        
+        <!-- Registration Form -->
+        <div class="registration-form">
+            
+            <form action="{% url 'registration_successful' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="event_id" value="{{ event.id }}">
+                <input type="hidden" name="user_name" value="{{ user.name }}">
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <!-- Your footer content here -->
+    </footer>
+</body>
+</html>

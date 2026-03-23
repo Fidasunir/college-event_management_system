@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Events</title>
+    <!-- Add your CSS stylesheets or include external CSS files here -->
+</head>
+
+<body>
+    <div>
+        <h1>List of Events</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Registration Closes At</th>
+                    <th>Starts At</th>
+                    <th>Ends At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.title }}</td>
+                    <td>{{ event.description }}</td>
+                    <td>{{ event.registration_closes_at }}</td>
+                    <td>{{ event.starts_at }}</td>
+                    <td>{{ event.ends_at }}</td>
+                    <td>
+                        {% if event.can_register %}
+                        <form action="{% url 'register_for_event' event.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit">Register</button>
+                        </form>
+                        {% else %}
+                        <p>Already Registered</p>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+
+</html>

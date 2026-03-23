@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #c834db;
+            padding: 10px 0;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header nav ul li {
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: #cccccc;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #7848a1;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #c834db;
+            color: #ffffff;
+            width: 100%;
+            box-sizing: border-box;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .card {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .card p {
+            margin-bottom: 0;
+        }
+
+        .card:hover {
+            background-color: #eaeaea;
+        }
+    </style>
+</head>
+<body>
+    <div>
+      {% block content %}
+      {% endblock %}
+    </div>
+    
+
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'Logout' %}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+              
+    <div class="container">
+        <h1><center>Welcome  {{ request.user.username }}</center></h1>
+
+        <!-- Add the link to the account page in your student dashboard -->
+        <div class="card">
+            <a href="{% url 'my_account' %}" style="text-decoration: none; color: #333;">
+                <h2>My Account</h2>
+            </a>
+        </div>
+
+        
+        <div class="card">
+            <a href="{% url 'upcoming_events' %}" style="text-decoration: none; color: #333;">
+                <h2>upcoming events</h2>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="{% url 'published_results' %}" style="text-decoration: none; color: #333;">
+                <h2>Published Results</h2>
+            </a>
+        </div>
+        
+    </div>
+    <footer>
+        <p>&copy; 2024 FIESTA-COLLEGE ARTS</p>
+    </footer>
+</body>
+</html>
